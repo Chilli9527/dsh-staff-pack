@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DSH ＋ DS Bot 員工包 安裝指南（v1.5.1）</title>
+<title>DSH ＋ DS Bot 員工包 安裝指南（v1.5.1）＋ VPS 版</title>
 <style>
 :root{--ink:#111a30;--sub:#5f6b83;--line:#e3e8f2;--blue:#2f54eb;--blue2:#4d6bfe;--orange:#ff5a1f;--bg:#f4f6fb;--card:#fff;--ok:#1f8a4c;--warn:#a35a00}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -110,7 +110,7 @@ details.vps-fold[open]>summary::before{transform:rotate(90deg)}
 </header>
 
 <nav class="toc"><div class="wrap">
-  <a href="#prep">0 開始前準備</a><a href="#vps">☁️ VPS 購買</a><a href="#s1">1 安裝 DSH</a><a href="#s2">2 登入／模型</a><a href="#s3">3 安裝 DS Bot</a><a href="#s4">4 安裝員工包</a><a href="#s5">5 重開＋驗收</a><a href="#s6">6 技能頁／Slash</a><a href="#s7">7 帳號／工具一覽</a><a href="#s8">8 常見問題</a>
+  <a href="#prep">0 開始前準備</a><a href="#vps">☁️ VPS 購買＋安裝</a><a href="#s1">1 安裝 DSH</a><a href="#s2">2 登入／模型</a><a href="#s3">3 安裝 DS Bot</a><a href="#s4">4 安裝員工包</a><a href="#s5">5 重開＋驗收</a><a href="#s6">6 技能頁／Slash</a><a href="#s7">7 帳號／工具一覽</a><a href="#s8">8 常見問題</a>
 </div></nav>
 
 <main class="wrap">
@@ -126,9 +126,9 @@ details.vps-fold[open]>summary::before{transform:rotate(90deg)}
 </section>
 
 <section id="vps">
-  <div class="sec-head"><div class="num">☁️</div><div><h2>想 24 小時長開？Hostinger VPS 購買步驟</h2><div class="hint">唔使成日開住自己部電腦；買 KVM 2 主機，跟住摺疊步驟做就得（2026-12-27 截圖）</div></div></div>
+  <div class="sec-head"><div class="num">☁️</div><div><h2>想 24 小時長開？Hostinger VPS 購買＋安裝 DSH</h2><div class="hint">已裝好桌面版？照住做就可以放上 VPS 24/7；買 KVM 2 主機，跟住摺疊步驟做（2026-12-27 截圖）</div></div></div>
   <details class="vps-fold">
-    <summary>撳開：Hostinger VPS 購買步驟（KVM 2／24 個月／India／Ubuntu 24.04 LTS）</summary>
+    <summary>撳開：Hostinger VPS 購買步驟 → 一鍵安裝 DSH 到 VPS（KVM 2／24 個月／India／Ubuntu 24.04 LTS）</summary>
     <div class="vps-inner">
       <div class="note tip">💡 建議：<strong>KVM 2</strong>（2 vCPU／8GB RAM／100GB NVMe）— DSH＋Bot＋WhatsApp＋B站夠用；重剪片留返 Mac。價錢以你結帳頁為準（2026-12-27 官網參考：$8.99/mo × 24 個月，今日一次付 $215.76；續期 $14.99/mo）。</div>
       <ol class="vps-steps">
@@ -152,6 +152,24 @@ details.vps-fold[open]>summary::before{transform:rotate(90deg)}
         <li><strong>開通後</strong>：登入 <a href="https://hpanel.hostinger.com/">hPanel</a> → VPS → 見到狀態 <strong>Running</strong> → 記低 <strong>IP address／VPS hostname／root 密碼</strong>；用 hPanel 的 <strong>Browser Terminal</strong> 或 Mac Terminal <code>ssh root@你的IP</code> 入 VPS，下一步跟「安裝 DSH 到 VPS」。</li>
       </ol>
       <div class="note warn">⚠️ 只喺 <code>hostinger.com</code> 付款，唔好經不明連結輸入信用卡；價錢／界面可能變，以結帳頁為準。30 日內可按 Hostinger 退款政策處理。</div>
+
+      <h3 style="margin:22px 0 8px">🛠️ 第二步：安裝 DSH＋DS Bot 到 VPS（約 10–15 分鐘）</h3>
+      <p>VPS 開通後，登入 <a href="https://hpanel.hostinger.com/">hPanel</a> → VPS → 撳 <strong>Browser Terminal</strong>，然後貼下面呢句（一鍵安裝）：</p>
+      <pre>bash &lt;(curl -fsSL https://chilli9527.github.io/dsh-staff-pack/vps-setup.sh)</pre>
+      <p>Script 會問你 3 樣：</p>
+      <ol>
+        <li><strong>VPS 網域／Hostname</strong>：喺 hPanel VPS Overview 複製 Hostname（例如 <code>srvXXXXX.hstgr.cloud</code>）；或者用你自己域名（DNS A record 要指住 VPS IP）。</li>
+        <li><strong>Basic Auth 用戶名</strong>：預設 <code>admin</code>，直接 Enter 或自己改名。</li>
+        <li><strong>Basic Auth 密碼</strong>：最少 8 個位，輸入唔會顯示（記低佢，之後登入用）。</li>
+      </ol>
+      <p>Script 會自動做：安裝 <strong>Node.js 24</strong>、<strong>DSH 0.2.2-rc.5</strong>、<strong>DS Bot 0.3.2</strong>、<strong>Nginx HTTPS（Let's Encrypt）</strong>、<strong>Basic Auth</strong>、<strong>systemd 24/7 長開</strong>。</p>
+      <p>完成後畫面會印出登入連結：<code>https://你的網域/?token=...</code>（之後喺 VPS Terminal 打 <code>dsh-url</code> 可以再攞；token 每次重啟會變）。</p>
+      <ol>
+        <li>開呢條連結 → 輸入頭先設定嘅 Basic Auth 用戶名＋密碼。</li>
+        <li>第一次入到 DSH Web → 設定 <strong>DeepSeek 帳戶／API key</strong>，模型揀 <strong>deepseek-flash</strong>。</li>
+        <li>左邊見到 Bot 團隊就可以用；之後 VPS 24/7 開住，你部 Mac 可以熄機。</li>
+      </ol>
+      <div class="note warn">⚠️ 一定要用 <strong>Ubuntu 24.04 LTS</strong>；VPS 嘅 Hostname／自己域名嘅 DNS 要指住你部 VPS 嘅 IP，HTTPS 證書先會成功。如果 script 出錯，copy 成個錯誤畫面畀 Bot 睇。</div>
     </div>
   </details>
 </section>
